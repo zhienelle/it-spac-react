@@ -6,6 +6,7 @@ import "./globals.css";
 import Masthead from "@/components/Masthead";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const anton = Anton({
     weight: "400",
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
               <Navbar />
               {children}
               <Footer />
+              <ScrollReveal />
             </body>
         </html>
     );

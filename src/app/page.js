@@ -1,20 +1,17 @@
+import ServicesSection from "@/components/home/ServicesSection";
+import NewsSection from "@/components/home/NewsSection";
+import ClientsSection from "@/components/home/ClientsSection";
+import HomeHero from "@/components/home/HomeHero";
+import CareerNewsletter from "@/components/home/CareerNewsletter";
+
 export default function Home() {
-    const companyName = "IT-SPAC";
-    const tagline = "The Right Talent. The Right Technology.";
-
     return (
-        <main style={{ padding: "5%" }}>
-            <h1>{companyName}</h1>
-            <h2>{tagline}</h2>
-
-            <p>
-                IT staffing, outsourcing, and technology solutions
-                built around your business needs.
-            </p>
-
-            <button className="btn btn-primary">
-                Explore Our Services
-            </button>
+        <main className="home-page">
+            <HomeHero />
+            <ServicesSection />
+            <NewsSection />
+            <ClientsSection />
+            <CareerNewsletter />
         </main>
     );
 }

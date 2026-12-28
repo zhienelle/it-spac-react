@@ -3,6 +3,7 @@ export const management = [
         id: "dean-pax-lapid",
         name: "Dean Pax Lapid",
         role: "Chairperson and CEO",
+        email: "paxlapid@it-spac.com",
         image: "/images/dean-pax-lapid.png",
         bio: [
             "Meet your corporate dad.",
@@ -13,6 +14,7 @@ export const management = [
         id: "francis-lapid",
         name: "Francis Lapid",
         role: "Operations Director",
+        email: "francis.lapid@it-spac.com",
         image: "/images/francis-lapid.png",
         bio: [
             "Francis manages the overall critical financial activities of the company. In line with IT-SPAC mission to establish long-term, mutually beneficial relationships with customer and business partners, he has also been actively engaging partnerships for IT resources and services on staff augmentation, recruitment services, digital training, and managed services.",
@@ -22,7 +24,8 @@ export const management = [
     {
         id: "franklin-lapid",
         name: "Franklin Lapid",
-        role: "Chairperson and CEO",
+        role: "HR Director​",
+        email: "fplapid@it-spac.com",
         image: "/images/franklin-lapid.png",
         bio: [
             "As HR Director of IT SPAC since 2015, Frank has helped manage a strong track record for both the HQ and consultants team with 100% of targets delivered on schedule. Frank is a graduate of B.S. Business Administration Major in Marketing Management from the University of Santo Tomas.",

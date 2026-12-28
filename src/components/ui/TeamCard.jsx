@@ -1,6 +1,7 @@
 export default function TeamCard({
     name,
     role,
+    email,
     image,
     bio = [],
 }) {
@@ -11,8 +12,8 @@ export default function TeamCard({
                 <img
                     src={image}
                     alt={name}
-                    width={88}
-                    height={88}
+                    width={240}
+                    height={300}
                     loading="lazy"
                 />
             </div>
@@ -24,14 +25,26 @@ export default function TeamCard({
                     {role}
                 </p>
 
-                <p className="about-leader-bio">
+                {email && (
+                    <a
+                        className="about-leader-email"
+                        href={`mailto:${email}`}
+                    >
+                        <i
+                            className="fa-regular fa-envelope"
+                            aria-hidden="true"
+                        />
+                        {email}
+                    </a>
+                )}
+
+                <div className="about-leader-bio">
                     {bio.map((paragraph, index) => (
-                        <span key={index}>
-                            {index > 0 && <br />}
+                        <p key={index}>
                             {paragraph}
-                        </span>
+                        </p>
                     ))}
-                </p>
+                </div>
             </div>
 
         </article>

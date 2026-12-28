@@ -13,11 +13,6 @@ export default function ManagementSection() {
                 Meet Our Management <span>Team</span>
             </SectionTitle>
 
-            <div
-                className="consult-divider"
-                aria-hidden="true"
-            />
-
             <div className="about-management-intro">
                 <p>
                     Our management team brings together

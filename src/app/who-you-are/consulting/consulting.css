@@ -1,0 +1,132 @@
+main.consulting-page:not(.about-page) {
+    .consult-hero { display: flex; flex-direction: column; justify-content: space-between; background: var(--background); min-height: clamp(390px, 44vw, 660px); }
+    .consult-hero-content { width: 88%; max-width: 1400px; margin: 0 auto; padding: clamp(48px, 8vw, 112px) 0 0; }
+    .consult-hero h1 { font-size: var(--site-hero-heading); line-height: var(--site-heading-leading); font-weight: 400; margin-bottom: 24px; }
+    .consult-hero h1 span, .consult-scan h2 span { color: var(--primary); }
+    .consult-hero-content p { max-width: 650px; font-size: var(--site-body-size); line-height: var(--site-body-leading); color: rgba(3,15,27,.7); margin-bottom: 28px; }
+    .consult-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+    .consult-banner {
+        align-self: flex-end;
+        width: 44%;
+        background: var(--primary);
+        clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+        padding-left: 12px;
+        margin-top: 0;
+    }
+    .consult-banner-inner {
+        background: var(--secondary);
+        color: var(--white);
+        clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+        min-height: clamp(112px, 11vw, 170px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 4% 24px 23%;
+    }
+    .consult-banner-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.8); padding-bottom: 8px; }
+    .consult-banner-line strong { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.2; white-space: nowrap; }
+    .consult-banner-line span, .consult-banner-inner p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+    .consult-banner-inner p { text-align: right; padding-top: 6px; font-weight: 700; }
+    .consult-context { background: var(--white); padding: var(--site-section-padding) 0; }
+    .consult-context-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--site-grid-gap); }
+    .consult-divider { width: 36px; height: 4px; background: var(--accent); margin: var(--site-heading-margin) 0; }
+    .consult-context-grid p { max-width: 480px; font-size: var(--site-body-size); line-height: var(--site-body-leading); color: rgba(3,15,27,.72); }
+    .consult-engagements { display: grid; grid-template-columns: 1fr 2fr; gap: var(--site-grid-gap); align-items: start; margin-top: var(--site-heading-margin); }
+    .consult-engagements h3 { font-size: var(--type-card-title); }
+    .consult-engagements ul { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--site-grid-gap); list-style: none; }
+    .consult-engagements li { display: flex; align-items: baseline; gap: 10px; font-size: var(--site-body-size); line-height: var(--site-body-leading); color: rgba(3,15,27,.72); }
+    .consult-engagements li::before { content: ''; width: 7px; height: 7px; background: var(--primary); flex-shrink: 0; }
+    .consult-scan { padding: var(--site-section-padding) 0; background: var(--background); }
+    .consult-scan-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: var(--site-grid-gap); }
+    .consult-scan-copy p { max-width: 420px; margin-top: var(--site-heading-margin); font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+    .consult-form { background: var(--secondary); color: var(--white); border-left: 10px solid var(--accent); padding: var(--site-card-padding); }
+    .consult-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--site-grid-gap); margin-bottom: 16px; }
+    .consult-fields label { display: block; font-size: 13px; line-height: 1.5; min-width: 0; }
+    .consult-fields label span { color: var(--accent); }
+    .consult-fields input, .consult-fields textarea { display: block; width: 100%; border: 1px solid #ddd; border-radius: 0; background: var(--white); color: var(--foreground); font: inherit; font-size: 16px; padding: 8px 10px; margin-top: 4px; }
+    .consult-fields input { min-height: 40px; }
+    .consult-fields textarea { min-height: 84px; resize: vertical; }
+    .consult-fields input:focus-visible, .consult-fields textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .consult-wide { grid-column: 1 / -1; }
+    .consult-form .btn { white-space: normal; }
+    .consult-form-status { margin-top: 12px; font-size: 14px; }
+    .consult-next { background: var(--secondary); color: var(--white); padding: var(--site-section-padding) 0; text-align: center; }
+    .consult-next .consult-divider { margin: var(--site-heading-margin) auto; }
+    .consult-next p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+    .consult-next .consult-actions { justify-content: center; margin-top: 32px; }
+    .consult-outline { border-color: var(--white); color: var(--white); }
+    .consult-outline:hover { background: var(--white); color: var(--secondary); }
+
+    @media (max-width: 900px) {
+        .consult-banner { width: 62%; margin-top: 24px; }
+        .consult-engagements { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+        .desktop-break { display: none; }
+        .consult-hero-content { padding-top: 48px; }
+        .consult-hero h1 { max-width: 680px; }
+        .consult-context-grid, .consult-scan-grid { grid-template-columns: 1fr; }
+        .consult-engagements ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        .consult-banner { width: 88%; }
+    }
+    @media (max-width: 480px) {
+        .consult-hero .btn { white-space: normal; }
+        .consult-actions { align-items: stretch; }
+        .consult-hero .consult-actions { flex-direction: column; }
+        .consult-banner { width: 100%; }
+        .consult-banner-line { gap: 6px; }
+        .consult-fields { grid-template-columns: 1fr; }
+        .consult-engagements ul { grid-template-columns: 1fr; }
+    }
+
+
+    /* Full-screen Consulting Hero */
+    .consult-hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 100%;
+        max-width: none;
+        min-height: calc(100vh - var(--navbar-height));
+        min-height: calc(100dvh - var(--navbar-height));
+    }
+    .consult-hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 0;
+    }
+    .consult-banner {
+        flex-shrink: 0;
+        align-self: flex-end;
+        margin-top: 0;
+    }
+
+    /* Fixed diagonal banner — desktop only */
+    @media (min-width: 901px) {
+        .consult-banner {
+            width: 680px;
+            height: 170px;
+            flex-shrink: 0;
+        }
+
+        .consult-banner-inner {
+            height: 100%;
+            min-height: 0;
+        }
+    }
+    .section-title { margin-bottom: 0; }
+    .consult-next .section-title { color: var(--white); }
+    .consult-actions .btn { white-space: normal; }
+    .consult-banner-inner { overflow-wrap: anywhere; }
+    @media (max-width: 480px) { .consult-banner-line strong { white-space: normal; } }
+}
+
+html:has(main.consulting-page) { scroll-snap-type: none; }
+html:has(main.consulting-page) .navbar { overflow: visible; }
+html:has(main.consulting-page) .contact-btn { min-width: auto; }
+@media (max-width: 1100px) and (min-width: 901px) {
+    html:has(main.consulting-page) .nav-links { gap: 12px; }
+    html:has(main.consulting-page) .contact-btn { padding-inline: 12px; }
+}

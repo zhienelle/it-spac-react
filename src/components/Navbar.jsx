@@ -13,6 +13,7 @@ export default function Navbar() {
 
     const navbarRef = useRef(null);
     const pathname = usePathname();
+    const isHomePage = pathname === "/";
 
     // Close navigation menus
     function closeMenus() {
@@ -35,6 +36,8 @@ export default function Navbar() {
 
     // Sticky navbar scroll behavior
     useEffect(() => {
+        if (!isHomePage) return;
+
         const masthead = document.getElementById("masthead");
 
         if (!masthead) return;
@@ -60,7 +63,8 @@ export default function Navbar() {
             window.removeEventListener("resize", updateNavbar);
             window.removeEventListener("load", updateNavbar);
         };
-    }, []);
+    }, [isHomePage]);
+
 
     // Outside click and keyboard behavior
     useEffect(() => {
@@ -125,7 +129,7 @@ export default function Navbar() {
         <nav
             ref={navbarRef}
             id="navbar"
-            className={`navbar ${isScrolled ? "scrolled" : ""}`}
+            className={`navbar ${isScrolled || !isHomePage ? "scrolled" : ""}`}
             aria-label="Main navigation"
         >
             {/* Compact Logo */}

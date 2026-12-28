@@ -3,7 +3,7 @@ import { Anton, Lato } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
 
-import Masthead from "@/components/Masthead";
+import SiteMasthead from "@/components/SiteMasthead";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -32,7 +32,7 @@ export default function RootLayout({ children }) {
     return (
         <html lang="en" className={`${anton.variable} ${lato.variable}`}>
             <body>
-              <Masthead />
+              <SiteMasthead />
               <Navbar />
               {children}
               <Footer />

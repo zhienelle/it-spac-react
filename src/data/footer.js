@@ -47,7 +47,7 @@ export const footerMenus = [
             },
             {
                 label: "Talent Availability Scan",
-                href: "/who-you-are/consulting#talent-scan",
+                href: "/tools/talent-availability",
             },
             {
                 label: "Offshore Cost Calculator",

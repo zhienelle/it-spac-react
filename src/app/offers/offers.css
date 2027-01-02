@@ -1,0 +1,602 @@
+/* Original offers.html styles scoped to the Offers pages. */
+html:has(main.offers-page) { scroll-snap-type: none; }
+html:has(main.offers-page) .navbar { overflow: visible; }
+html:has(main.offers-page) .contact-btn { min-width: auto; }
+@media (max-width: 1100px) and (min-width: 901px) {
+    html:has(main.offers-page) .nav-links { gap: 12px; }
+    html:has(main.offers-page) .contact-btn { padding-inline: 12px; }
+}
+.offers-page .consult-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--background);
+            min-height: clamp(390px, 44vw, 660px);
+        }
+
+.offers-page .consult-hero-content {
+            width: 88%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: clamp(48px, 8vw, 112px) 0 0;
+        }
+
+.offers-page .consult-hero h1 {
+            font-size: var(--site-hero-heading);
+            line-height: var(--site-heading-leading);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+.offers-page .consult-hero h1 span,
+.offers-page .consult-scan h2 span {
+            color: var(--primary);
+        }
+
+.offers-page .consult-hero-content p {
+            max-width: 650px;
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+            color: rgba(3, 15, 27, .7);
+            margin-bottom: 28px;
+        }
+
+.offers-page .consult-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+            align-items: center;
+        }
+
+.offers-page .consult-banner {
+            align-self: flex-end;
+            width: 44%;
+            background: var(--primary);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+            padding-left: 12px;
+            margin-top: 0;
+        }
+
+.offers-page .consult-banner-inner {
+            background: var(--secondary);
+            color: var(--white);
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+            min-height: clamp(112px, 11vw, 170px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px 4% 24px 23%;
+        }
+
+.offers-page .consult-banner-line {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .8);
+            padding-bottom: 8px;
+        }
+
+.offers-page .consult-banner-line strong {
+            font-family: var(--font-heading);
+            font-size: clamp(26px, 3vw, 46px);
+            font-weight: 400;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+.offers-page .consult-banner-line span,
+.offers-page .consult-banner-inner p {
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+        }
+
+.offers-page .consult-banner-inner p {
+            text-align: right;
+            padding-top: 6px;
+            font-weight: 700;
+        }
+
+.offers-page .consult-context {
+            background: var(--white);
+            padding: var(--site-section-padding) 0;
+        }
+
+.offers-page .consult-context-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--site-grid-gap);
+        }
+
+.offers-page .consult-divider {
+            width: 36px;
+            height: 4px;
+            background: var(--accent);
+            margin: var(--site-heading-margin) 0;
+        }
+
+.offers-page .consult-context-grid p {
+            max-width: 480px;
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+            color: rgba(3, 15, 27, .72);
+        }
+
+.offers-page .consult-scan {
+            padding: var(--site-section-padding) 0;
+            background: var(--background);
+        }
+
+.offers-page .consult-scan-grid {
+            display: grid;
+            grid-template-columns: .8fr 1.2fr;
+            align-items: center;
+            gap: var(--site-grid-gap);
+        }
+
+.offers-page .consult-scan-copy p {
+            max-width: 420px;
+            margin-top: var(--site-heading-margin);
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+        }
+
+.offers-page .consult-form {
+            background: var(--secondary);
+            color: var(--white);
+            border-left: 10px solid var(--accent);
+            padding: var(--site-card-padding);
+        }
+
+.offers-page .consult-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--site-grid-gap);
+            margin-bottom: 16px;
+        }
+
+.offers-page .consult-fields label {
+            display: block;
+            font-size: 13px;
+            line-height: 1.5;
+            min-width: 0;
+        }
+
+.offers-page .consult-fields label span {
+            color: var(--accent);
+        }
+
+.offers-page .consult-fields input,
+.offers-page .consult-fields textarea {
+            display: block;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 0;
+            background: var(--white);
+            color: var(--foreground);
+            font: inherit;
+            font-size: 16px;
+            padding: 8px 10px;
+            margin-top: 4px;
+        }
+
+.offers-page .consult-fields input {
+            min-height: 40px;
+        }
+
+.offers-page .consult-fields textarea {
+            min-height: 84px;
+            resize: vertical;
+        }
+
+.offers-page .consult-fields input:focus-visible,
+.offers-page .consult-fields textarea:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+.offers-page .consult-wide {
+            grid-column: 1 / -1;
+        }
+
+.offers-page .consult-form .btn {
+            white-space: normal;
+        }
+
+.offers-page .consult-form-status {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+.offers-page .consult-next {
+            background: var(--secondary);
+            color: var(--white);
+            padding: var(--site-section-padding) 0;
+            text-align: center;
+        }
+
+.offers-page .consult-next .consult-divider {
+            margin: var(--site-heading-margin) auto;
+        }
+
+.offers-page .consult-next p {
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+        }
+
+.offers-page .consult-next .consult-actions {
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+.offers-page .consult-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+.offers-page .consult-outline:hover {
+            background: var(--white);
+            color: var(--secondary);
+        }
+
+@media (max-width: 900px) {
+.offers-page .consult-banner {
+                width: 62%;
+                margin-top: 24px;
+            }
+}
+
+@media (max-width: 768px) {
+.offers-page .desktop-break {
+                display: none;
+            }
+
+.offers-page .consult-hero-content {
+                padding-top: 48px;
+            }
+
+.offers-page .consult-hero h1 {
+                max-width: 680px;
+            }
+
+.offers-page .consult-context-grid,
+.offers-page .consult-scan-grid {
+                grid-template-columns: 1fr;
+            }
+
+.offers-page .consult-banner {
+                width: 88%;
+            }
+}
+
+@media (max-width: 480px) {
+.offers-page .consult-hero .btn {
+                white-space: normal;
+            }
+
+.offers-page .consult-actions {
+                align-items: stretch;
+            }
+
+.offers-page .consult-hero .consult-actions {
+                flex-direction: column;
+            }
+
+.offers-page .consult-banner {
+                width: 100%;
+            }
+
+.offers-page .consult-banner-line {
+                gap: 6px;
+            }
+
+.offers-page .consult-fields {
+                grid-template-columns: 1fr;
+            }
+}
+
+.offers-page .consult-hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 100%;
+            max-width: none;
+            min-height: calc(100vh - var(--navbar-height));
+            min-height: calc(100dvh - var(--navbar-height));
+        }
+
+.offers-page .consult-hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 48px 0;
+        }
+
+.offers-page .consult-banner {
+            flex-shrink: 0;
+            align-self: flex-end;
+            margin-top: 0;
+        }
+
+@media (min-width: 901px) {
+.offers-page .consult-banner {
+                width: 680px;
+                height: 170px;
+                flex-shrink: 0;
+            }
+
+.offers-page .consult-banner-inner {
+                height: 100%;
+                min-height: 0;
+            }
+}
+
+.offers-page .section-title {
+            margin-bottom: 0;
+        }
+
+.offers-page .consult-next .section-title {
+            color: var(--white);
+        }
+
+.offers-page .consult-actions .btn {
+            white-space: normal;
+        }
+
+.offers-page .consult-banner-inner {
+            overflow-wrap: anywhere;
+        }
+
+@media (max-width: 480px) {
+.offers-page .consult-banner-line strong {
+                white-space: normal;
+            }
+}
+
+.offers-page .consult-context h2 span {
+            color: var(--primary);
+        }
+
+.offers-page .consult-hero h1 {
+            max-width: 1152px;
+        }
+
+.offers-page .offer-context-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--site-grid-gap);
+            align-items: stretch;
+        }
+
+.offers-page .offer-context-panel {
+            min-width: 0;
+            padding: var(--site-card-padding);
+            border: 1px solid rgba(19, 18, 98, .14);
+            border-top: 4px solid var(--accent);
+            background: var(--white);
+        }
+
+.offers-page .offer-context-panel .section-title {
+            margin-bottom: var(--site-heading-margin);
+        }
+
+.offers-page .offer-list {
+            display: grid;
+            gap: var(--space-16);
+            list-style: none;
+        }
+
+.offers-page .offer-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-12);
+        }
+
+.offers-page .offer-list li::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            margin-top: .65em;
+            flex: 0 0 7px;
+            background: var(--primary);
+        }
+
+.offers-page .offer-commercial {
+            background: var(--background);
+        }
+
+.offers-page .offer-commercial dl {
+            margin: 0 0 var(--site-heading-margin);
+        }
+
+.offers-page .offer-commercial dl>div {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            gap: var(--space-12);
+            padding: var(--space-12) 0;
+            border-bottom: 1px solid rgba(19, 18, 98, .14);
+        }
+
+.offers-page .offer-commercial dt {
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+.offers-page .offer-commercial dd {
+            margin: 0;
+        }
+
+.offers-page .offer-commercial .btn {
+            white-space: normal;
+        }
+
+.offers-page .offer-tags {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+        }
+
+.offers-page .offer-tags li {
+            padding: var(--space-8) var(--space-12);
+            border: 1px solid rgba(19, 18, 98, .22);
+            background: var(--background);
+            color: var(--secondary);
+            font-size: var(--type-14);
+            line-height: 1.4;
+        }
+
+.offers-page .offer-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: var(--site-grid-gap);
+        }
+
+.offers-page .offer-cards article {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--space-12);
+            background: var(--background);
+            padding: var(--site-card-padding);
+        }
+
+.offers-page .offer-cards h3 {
+            font-family: var(--font-body);
+            font-size: var(--type-card-title);
+            font-weight: 700;
+            line-height: var(--site-heading-leading);
+        }
+
+.offers-page .offer-cards p {
+            font-size: var(--site-body-size);
+            line-height: var(--site-body-leading);
+        }
+
+.offers-page .offer-link {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: var(--type-control);
+            margin-top: auto;
+        }
+
+.offers-page .offer-link:hover {
+            text-decoration: underline;
+        }
+
+.offers-page .offer-context-panel.offer-context-plain {
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+
+.offers-page .offer-context-plain .section-title {
+            margin-bottom: 0;
+        }
+
+@media (max-width: 768px) {
+.offers-page .offer-context-grid,
+.offers-page .offer-cards {
+                grid-template-columns: 1fr;
+            }
+}
+
+@media (max-width: 480px) {
+.offers-page .offer-commercial dl>div {
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+            }
+}
+
+/* GCC / GBS — Delivery pathway */
+
+.offers-page .offer-pathway {
+    grid-column: 1 / -1;
+    padding: var(--site-card-padding) 0;
+}
+
+.offers-page .offer-pathway .section-title {
+    margin-bottom: var(--site-heading-margin);
+}
+
+.offers-page .pathway-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.offers-page .pathway-steps li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-16);
+    text-align: center;
+}
+
+/* Connecting line */
+.offers-page .pathway-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+}
+
+/* Numbered circles */
+.offers-page .pathway-number {
+    position: relative;
+    z-index: 1;
+
+    display: grid;
+    place-items: center;
+
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+    background: var(--secondary);
+    color: var(--white);
+
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 400;
+}
+
+/* Stage labels */
+.offers-page .pathway-label {
+    font-family: var(--font-body);
+    font-size: var(--site-body-size);
+    font-weight: 700;
+    color: var(--secondary);
+    padding-inline: var(--space-8);
+}
+
+.offers-page .offer-pathway {
+    grid-column: 1 / -1;
+    background: var(--secondary);
+    padding: var(--site-card-padding);
+}
+
+.offers-page .offer-pathway .section-title,
+.offers-page .offer-pathway .section-title span {
+    color: var(--white);
+}
+
+.offers-page .pathway-steps li:not(:last-child)::after {
+    background: rgba(255, 255, 255, .6);
+}
+
+.offers-page .pathway-number {
+    background: var(--accent);
+    color: var(--white);
+}
+
+.offers-page .pathway-label {
+    color: var(--white);
+}

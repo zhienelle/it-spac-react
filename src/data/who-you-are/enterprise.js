@@ -10,7 +10,7 @@ export const enterprise = {
         bannerAudience: "Enterprise CIO / CTO",
         actions: [
             { label: "Send us your hardest role", href: "#talent-scan" },
-            { label: "Request Talent Availability", href: "/offers/staff-augmentation", variant: "outline" },
+            { label: "Request Talent Availability", href: "/tools/talent-availability", variant: "outline" },
         ],
     },
     context: {

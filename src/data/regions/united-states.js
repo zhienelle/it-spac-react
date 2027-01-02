@@ -59,7 +59,8 @@ export const region = {
         "description": "US buyers optimise for cost advantage, scarce skills and extended coverage. \nAustralian buyers optimise for same-day overlap. The delivery engine is\n                    the same.",
         "otherLabel": "Australia clients",
         "otherHref": "/regions/australia",
-        "actionLabel": "Build my Manila team"
+        "actionLabel": "Build my Manila team",
+        "actionHref": "/contact"
     },
     cases: caseStudies.filter(item => item.country === "United States")
 };

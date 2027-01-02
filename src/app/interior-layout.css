@@ -1,29 +1,38 @@
-/* Opt-in common interior layout, based on existing About styling. */
-.interior-page .consult-hero { display: flex; flex-direction: column; justify-content: space-between; background: var(--background); min-height: calc(100vh - var(--navbar-height)); min-height: calc(100dvh - var(--navbar-height)); }
-.interior-page .consult-hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 88%; max-width: 1400px; margin-inline: auto; padding: var(--site-section-padding) 0; }
-.interior-page .consult-hero h1 { font-size: var(--site-hero-heading); line-height: var(--site-heading-leading); margin-bottom: var(--site-heading-margin); }
-.interior-page .consult-hero h1 span, .interior-page .section-title span { color: var(--primary); }
-.interior-page .consult-hero-content p { max-width: 650px; margin-bottom: var(--site-heading-margin); }
-.interior-page p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
-.interior-page .consult-hero-content p { color: rgba(3,15,27,.75); }
-.interior-page .consult-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
-.interior-page .consult-actions .btn { white-space: normal; }
-.interior-page .consult-banner { align-self: flex-end; width: 44%; flex-shrink: 0; background: var(--primary); clip-path: polygon(20% 0,100% 0,100% 100%,0 100%); padding-left: 12px; }
-.interior-page .consult-banner-inner { background: var(--secondary); color: var(--white); clip-path: polygon(20% 0,100% 0,100% 100%,0 100%); min-height: clamp(112px,11vw,170px); display: flex; flex-direction: column; justify-content: center; padding: 24px 4% 24px 23%; }
-.interior-page .consult-banner-inner strong { font-family: var(--font-heading); font-size: clamp(26px,3vw,46px); font-weight: 400; line-height: var(--site-heading-leading); }
-.interior-page .consult-banner-inner p { border-top: 1px solid rgba(255,255,255,.7); padding-top: var(--space-8); margin-top: var(--space-8); }
-.interior-page .consult-divider { width: 36px; height: 4px; background: var(--accent); margin: var(--site-heading-margin) 0; }
-.interior-page .consult-next { background: var(--secondary); color: var(--white); text-align: center; }
-.interior-page .consult-next .section-title { color: var(--white); margin-bottom: 0; }
-.interior-page .consult-next .consult-divider { margin-inline: auto; }
-.interior-page .consult-next .consult-actions { justify-content: center; margin-top: var(--site-heading-margin); }
-.interior-page .consult-outline { color: var(--white); border-color: var(--white); }
-.interior-page .consult-outline:hover { color: var(--secondary); background: var(--white); }
-@media (min-width: 901px) { .interior-page .consult-banner { width: 680px; height: 170px; } .interior-page .consult-banner-inner { height: 100%; min-height: 0; } }
-@media (max-width: 900px) { .interior-page .consult-banner { width: 62%; } }
-@media (max-width: 768px) { .interior-page .desktop-break { display: none; } .interior-page .consult-banner { width: 88%; } }
-@media (max-width: 480px) { .interior-page .consult-banner { width: 100%; } .interior-page .consult-hero .consult-actions { flex-direction: column; align-items: stretch; } }
-html:has(main.interior-page) { scroll-snap-type: none; }
-html:has(main.interior-page) .navbar { overflow: visible; }
-html:has(main.interior-page) .contact-btn { min-width: auto; }
-@media (max-width: 1100px) and (min-width: 901px) { html:has(main.interior-page) .nav-links { gap: 12px; } html:has(main.interior-page) .contact-btn { padding-inline: 12px; } }
+/* Shared interior hero, banner and CTA. Global layout tokens are defined in globals.css. */
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero { display: flex; flex-direction: column; justify-content: space-between; background: var(--background); min-height: calc(100vh - var(--navbar-height)); min-height: calc(100dvh - var(--navbar-height)); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero-content { flex: 1; display: flex; flex-direction: column; justify-content: center; width: var(--site-container-width); max-width: var(--site-container-max); margin-inline: auto; padding: var(--site-section-padding) 0; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero h1 { font-size: var(--site-hero-heading); line-height: var(--site-heading-leading); margin-bottom: var(--site-heading-margin); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero h1 span, :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .section-title span { color: var(--primary); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero-content p { max-width: 650px; margin-bottom: var(--site-heading-margin); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero-content p, :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-next p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero-content p { color: rgba(3,15,27,.75); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-actions .btn { white-space: normal; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner { align-self: flex-end; width: 44%; flex-shrink: 0; background: var(--primary); clip-path: polygon(20% 0,100% 0,100% 100%,0 100%); padding-left: 12px; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner { background: var(--secondary); color: var(--white); clip-path: polygon(20% 0,100% 0,100% 100%,0 100%); min-height: clamp(112px,11vw,170px); display: flex; flex-direction: column; justify-content: center; padding: var(--site-card-padding) 4% var(--site-card-padding) 23%; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner strong { font-family: var(--font-heading); font-size: clamp(26px,3vw,46px); font-weight: 400; line-height: var(--site-heading-leading); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner p { text-align: right; padding-top: var(--space-6); font-weight: 700; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-divider { width: 36px; height: 4px; background: var(--accent); margin: var(--site-heading-margin) 0; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-next { background: var(--secondary); color: var(--white); text-align: center; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-next .section-title { color: var(--white); margin-bottom: 0; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-next .consult-divider { margin-inline: auto; }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-next .consult-actions { justify-content: center; margin-top: var(--site-heading-margin); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-outline { color: var(--white); border-color: var(--white); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-outline:hover { color: var(--secondary); background: var(--white); }
+@media (min-width: 901px) { :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner { width: 680px; height: 170px; } :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner { height: 100%; min-height: 0; } }
+@media (max-width: 900px) { :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner { width: 62%; } }
+@media (max-width: 768px) { :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .desktop-break { display: none; } :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner { width: 88%; } }
+@media (max-width: 480px) { :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner { width: 100%; } :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-hero .consult-actions { flex-direction: column; align-items: stretch; } }
+html:has(main:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page)) { scroll-snap-type: none; }
+html:has(main:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page)) .navbar { overflow: visible; }
+html:has(main:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page)) .contact-btn { min-width: auto; }
+@media (max-width: 1100px) and (min-width: 901px) { html:has(main:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page)) .nav-links { gap: 12px; } html:has(main:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page)) .contact-btn { padding-inline: 12px; } }
+
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-12); border-bottom: 1px solid rgba(255,255,255,.8); padding-bottom: var(--space-8); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-line span, :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+:is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-inner { overflow-wrap: anywhere; }
+@media (max-width: 480px) { :is(.about-page, .consulting-page, .offers-page, .regions-page, .evidence-page, .interior-page) .consult-banner-line { gap: var(--space-6); } }
+
+.regions-page .consult-next p { white-space: pre-line; }
+
+.careers-page p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }

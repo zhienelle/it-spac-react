@@ -2,6 +2,7 @@
 import { Anton, Lato } from "next/font/google";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import "./globals.css";
+import "./interior-layout.css";
 
 import SiteMasthead from "@/components/SiteMasthead";
 import Navbar from "@/components/Navbar";

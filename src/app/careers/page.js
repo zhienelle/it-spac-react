@@ -1,4 +1,3 @@
-import "@/app/interior-layout.css";
 import "./careers.css";
 import PageHero from "@/components/ui/PageHero";
 import ContentSection from "@/components/ui/ContentSection";

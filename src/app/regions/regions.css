@@ -6,37 +6,9 @@ html:has(main.regions-page) .contact-btn { min-width: auto; }
  html:has(main.regions-page) .nav-links { gap: 12px; }
  html:has(main.regions-page) .contact-btn { padding-inline: 12px; }
 }
-.regions-page .consult-hero { display: flex; flex-direction: column; justify-content: space-between; background: var(--background); min-height: clamp(390px, 44vw, 660px); }
-.regions-page .consult-hero-content { width: 88%; max-width: 1400px; margin: 0 auto; padding: clamp(48px, 8vw, 112px) 0 0; }
-.regions-page .consult-hero h1 { font-size: var(--site-hero-heading); line-height: var(--site-heading-leading); font-weight: 400; margin-bottom: 24px; }
-.regions-page .consult-hero h1 span, .regions-page .consult-scan h2 span { color: var(--primary); }
-.regions-page .consult-hero-content p { max-width: 650px; font-size: var(--site-body-size); line-height: var(--site-body-leading); color: rgba(3,15,27,.7); margin-bottom: 28px; }
-.regions-page .consult-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
-.regions-page .consult-banner {
-    align-self: flex-end;
-    width: 44%;
-    background: var(--primary);
-    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
-    padding-left: 12px;
-    margin-top: 0;
-}
-.regions-page .consult-banner-inner {
-    background: var(--secondary);
-    color: var(--white);
-    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
-    min-height: clamp(112px, 11vw, 170px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 24px 4% 24px 23%;
-}
-.regions-page .consult-banner-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid rgba(255,255,255,.8); padding-bottom: 8px; }
-.regions-page .consult-banner-line strong { font-family: var(--font-heading); font-size: clamp(26px, 3vw, 46px); font-weight: 400; line-height: 1.2; white-space: nowrap; }
-.regions-page .consult-banner-line span, .regions-page .consult-banner-inner p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
-.regions-page .consult-banner-inner p { text-align: right; padding-top: 6px; font-weight: 700; }
+.regions-page .consult-scan h2 span { color: var(--primary); }
 .regions-page .consult-context { background: var(--white); padding: var(--site-section-padding) 0; }
 .regions-page .consult-context-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--site-grid-gap); }
-.regions-page .consult-divider { width: 36px; height: 4px; background: var(--accent); margin: var(--site-heading-margin) 0; }
 .regions-page .consult-context-grid p { max-width: 480px; font-size: var(--site-body-size); line-height: var(--site-body-leading); color: rgba(3,15,27,.72); }
 .regions-page .consult-engagements { display: grid; grid-template-columns: 1fr 2fr; gap: var(--site-grid-gap); align-items: start; margin-top: var(--site-heading-margin); }
 .regions-page .consult-engagements h3 { font-size: var(--type-card-title); }
@@ -57,71 +29,16 @@ html:has(main.regions-page) .contact-btn { min-width: auto; }
 .regions-page .consult-wide { grid-column: 1 / -1; }
 .regions-page .consult-form .btn { white-space: normal; }
 .regions-page .consult-form-status { margin-top: 12px; font-size: 14px; }
-.regions-page .consult-next { background: var(--secondary); color: var(--white); padding: var(--site-section-padding) 0; text-align: center; }
-.regions-page .consult-next .consult-divider { margin: var(--site-heading-margin) auto; }
-.regions-page .consult-next p { font-size: var(--site-body-size); line-height: var(--site-body-leading); white-space: pre-line; }
-.regions-page .consult-next .consult-actions { justify-content: center; margin-top: 32px; }
-.regions-page .consult-outline { border-color: var(--white); color: var(--white); }
-.regions-page .consult-outline:hover { background: var(--white); color: var(--secondary); }
 @media (max-width: 900px) {
-.regions-page .consult-banner { width: 62%; margin-top: 24px; }
 .regions-page .consult-engagements { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-.regions-page .desktop-break { display: none; }
-.regions-page .consult-hero-content { padding-top: 48px; }
-.regions-page .consult-hero h1 { max-width: 680px; }
 .regions-page .consult-context-grid, .regions-page .consult-scan-grid { grid-template-columns: 1fr; }
 .regions-page .consult-engagements ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.regions-page .consult-banner { width: 88%; }
 }
 @media (max-width: 480px) {
-.regions-page .consult-hero .btn { white-space: normal; }
-.regions-page .consult-actions { align-items: stretch; }
-.regions-page .consult-hero .consult-actions { flex-direction: column; }
-.regions-page .consult-banner { width: 100%; }
-.regions-page .consult-banner-line { gap: 6px; }
 .regions-page .consult-fields { grid-template-columns: 1fr; }
 .regions-page .consult-engagements ul { grid-template-columns: 1fr; }
-}
-.regions-page .consult-hero {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    max-width: none;
-    min-height: calc(100vh - var(--navbar-height));
-    min-height: calc(100dvh - var(--navbar-height));
-}
-.regions-page .consult-hero-content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 48px 0;
-}
-.regions-page .consult-banner {
-    flex-shrink: 0;
-    align-self: flex-end;
-    margin-top: 0;
-}
-@media (min-width: 901px) {
-.regions-page .consult-banner {
-        width: 680px;
-        height: 170px;
-        flex-shrink: 0;
-    }
-.regions-page .consult-banner-inner {
-        height: 100%;
-        min-height: 0;
-    }
-}
-.regions-page .consult-next .section-title { margin-bottom: 0; }
-.regions-page .consult-next .section-title { color: var(--white); }
-.regions-page .consult-actions .btn { white-space: normal; }
-.regions-page .consult-banner-inner { overflow-wrap: anywhere; }
-@media (max-width: 480px) {
-.regions-page .consult-banner-line strong { white-space: normal; }
 }
 .regions-page .region-market, .regions-page .region-cases { background: var(--white); padding: var(--site-section-padding) 0; }
 .regions-page .region-market-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: var(--site-grid-gap); align-items: start; }

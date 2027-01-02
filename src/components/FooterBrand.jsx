@@ -47,7 +47,7 @@ export default function FooterBrand() {
                     aria-label="Social media"
                 >
                     <a
-                        href="#"
+                        href="https://www.facebook.com/itspacphilippines"
                         aria-label="IT-SPAC Facebook"
                     >
                         <i
@@ -57,7 +57,7 @@ export default function FooterBrand() {
                     </a>
 
                     <a
-                        href="#"
+                        href="https://www.linkedin.com/company/it-spac"
                         aria-label="IT-SPAC LinkedIn"
                     >
                         <i

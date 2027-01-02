@@ -1,5 +1,5 @@
 export const enterprise = {
-    metadata: { title: "Enterprise CIO / CTO | IT-SPAC", description: "[Page SEO description]" },
+    metadata: { title: "Enterprise CIO / CTO | IT-SPAC", description: "IT-SPAC helps enterprise technology leaders address scarce skills and critical delivery gaps through Philippine IT staffing." },
     hero: {
         titleFirstLine: "Fill critical technology gaps",
         titleSecondLine: "before they become",

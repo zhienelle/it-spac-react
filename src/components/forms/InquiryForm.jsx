@@ -13,6 +13,12 @@ export default function InquiryForm({
     fields = inquiryFields,
     submitLabel = "Request a 72-Hour Talent Scan",
     id = "inquiry-form",
+    heading,
+    submitNote,
+    variant,
+    eyebrow,
+    assessment,
+    requireAssessment = false,
 }) {
     const [values, setValues] = useState(() => createInitialValues(fields));
     const [status, setStatus] = useState("");
@@ -25,6 +31,10 @@ export default function InquiryForm({
 
     function handleSubmit(event) {
         event.preventDefault();
+        if (requireAssessment && !assessment) {
+            setStatus("Complete valid tool inputs first.");
+            return;
+        }
         const cleanedValues = Object.fromEntries(
             Object.entries(values).map(([name, value]) => [name, value.trim()])
         );
@@ -38,14 +48,22 @@ export default function InquiryForm({
     }
 
     return (
-        <form className="consult-form" id={id} onSubmit={handleSubmit}>
+        <form className={variant === "tool" ? "consult-form tool-form" : "consult-form"} id={id} onSubmit={handleSubmit} aria-labelledby={heading ? `${id}-title` : undefined}>
+            {variant === "tool" ? <header className="tool-card-heading">{eyebrow && <p className="tool-eyebrow">{eyebrow}</p>}{heading && <h2 id={`${id}-title`}>{heading}</h2>}</header> : heading && <h2 className="section-title" id={`${id}-title`}>{heading}</h2>}
+            {variant === "tool" && <p className="tool-demo-note">Preview mode — this form does not send inquiries yet.</p>}
+            {assessment && <input type="hidden" name="assessment" value={JSON.stringify(assessment)} />}
             <div className="consult-fields">
                 {fields.map(field => (
                     <FormField key={field.name} {...field}
                         value={values[field.name] ?? ""} onChange={handleChange} />
                 ))}
             </div>
-            <Button type="submit">{submitLabel}</Button>
+            {submitNote ? (
+                <div className="pilot-submit">
+                    <Button type="submit" disabled={requireAssessment && !assessment}>{submitLabel}</Button>
+                    <p>{submitNote}</p>
+                </div>
+            ) : <Button type="submit" disabled={requireAssessment && !assessment}>{submitLabel}</Button>}
             <p className="consult-form-status" aria-live="polite" style={status ? undefined : { marginTop: 0 }}>{status}</p>
         </form>
     );

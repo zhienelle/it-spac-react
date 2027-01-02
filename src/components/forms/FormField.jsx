@@ -1,6 +1,6 @@
 export default function FormField({
     name, label, type = "text", value = "", onChange,
-    autoComplete, required = false, wide = false, rows = 4, options = [],
+    autoComplete, required = false, wide = false, rows = 4, options = [], placeholder, selectPlaceholder = "Select an option", min, max, step,
 }) {
     const inputProps = { name, value, onChange, required, autoComplete };
 
@@ -9,10 +9,10 @@ export default function FormField({
             {label}
             {required && <> <span aria-hidden="true">*</span></>}
             {type === "textarea" ? (
-                <textarea {...inputProps} rows={rows} />
+                <textarea {...inputProps} rows={rows} placeholder={placeholder} />
             ) : type === "select" ? (
                 <select {...inputProps}>
-                    <option value="">Select an option</option>
+                    <option value="">{selectPlaceholder}</option>
                     {options.map(option => (
                         <option key={option.value} value={option.value}>
                             {option.label}
@@ -20,7 +20,7 @@ export default function FormField({
                     ))}
                 </select>
             ) : (
-                <input {...inputProps} type={type} />
+                <input {...inputProps} type={type} placeholder={placeholder} min={min} max={max} step={step} />
             )}
         </label>
     );

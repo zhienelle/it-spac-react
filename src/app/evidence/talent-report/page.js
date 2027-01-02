@@ -1,0 +1,4 @@
+import PageHero from "@/components/ui/PageHero";
+import Button from "@/components/ui/Button";
+export const metadata = { title: "Philippine Technology Talent Report | IT-SPAC", robots: { index: false, follow: true } };
+export default function Page() { return <main className="evidence-page"><PageHero title={<>The Philippine Technology <span>Talent Report</span></>} description="Availability, salary range, seniority distribution, geographic concentration, time-to-hire and demand trend across the ten stacks we recruit most."><Button href="/evidence/insights" variant="outline">Back to Insights</Button><Button href="/tools/talent-availability">Request Talent Availability</Button></PageHero><section className="evidence-section"><div className="layout-container"><p>The report is not yet available. Report content and download will be added after publication.</p></div></section></main>; }

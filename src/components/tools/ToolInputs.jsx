@@ -1,0 +1,3 @@
+export function ToolInput({ label, children }) { return <label className="tool-control">{label}{children}</label>; }
+export function ToolSelect({ label, value, onChange, options }) { return <ToolInput label={label}><select value={value} onChange={onChange}>{options.map(option => <option key={option.value ?? option} value={option.value ?? option}>{option.label ?? option}</option>)}</select></ToolInput>; }
+export function ToolNumber({ label, value, onChange, min = 0, max, step = 1 }) { return <ToolInput label={label}><input type="number" value={value} onChange={onChange} min={min} max={max} step={step} /></ToolInput>; }

@@ -1,0 +1,34 @@
+/* Route-scoped styles using the existing IT-SPAC tokens. */
+html:has(main.availability-page) { scroll-snap-type: none; }
+html:has(main.availability-page) .navbar { overflow: visible; }
+html:has(main.availability-page) .contact-btn { min-width: auto; }
+.availability-page .availability-section { background: var(--white); }
+.availability-page .availability-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--site-grid-gap); align-items: start; }
+.availability-page .availability-copy { min-width: 0; }
+.availability-page p, .availability-page li { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+.availability-page .availability-eyebrow { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.availability-page h1 { font-size: var(--site-hero-heading); line-height: var(--site-heading-leading); color: var(--secondary); }
+.availability-page h1 span { color: var(--primary); }
+.availability-page .availability-divider { width: 36px; height: 4px; background: var(--accent); margin: 16px 0; }
+.availability-page .availability-copy h2 { font-size: var(--site-section-heading); line-height: var(--site-heading-leading); margin: 24px 0 12px; color: var(--secondary); }
+.availability-page .availability-points { list-style: square; padding-left: 20px; margin-bottom: 24px; }
+.availability-page .availability-points li { margin-bottom: 8px; }
+.availability-page .availability-points li::marker { color: var(--primary); }
+.availability-page .availability-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.availability-page .btn { white-space: normal; }
+.availability-page .availability-form-wrap { min-width: 0; }
+.availability-page .availability-note { margin-top: 12px; font-size: 14px; }
+.availability-page .consult-divider { width: 36px; height: 4px; background: var(--accent); }
+.availability-page .consult-form { background: var(--secondary); color: var(--white); border-left: 10px solid var(--accent); padding: var(--site-card-padding); min-width: 0; }
+.availability-page .consult-form .section-title { color: var(--white); }
+.availability-page .consult-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--site-grid-gap); margin-bottom: 16px; }
+.availability-page .consult-fields label { display: block; font-size: 13px; line-height: 1.5; min-width: 0; }
+.availability-page .consult-fields label span { color: var(--accent); }
+.availability-page .consult-fields :is(input, select, textarea) { display: block; width: 100%; min-width: 0; border: 1px solid #ddd; border-radius: 0; background: var(--white); color: var(--foreground); font: inherit; font-size: 16px; padding: 8px 10px; margin-top: 4px; }
+.availability-page .consult-fields :is(input, select) { min-height: 40px; }
+.availability-page .consult-fields textarea { min-height: 120px; resize: vertical; }
+.availability-page .consult-fields :is(input, select, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.availability-page .consult-wide { grid-column: 1 / -1; }
+.availability-page .consult-form-status { margin-top: var(--space-16); }
+@media (max-width: 900px) { .availability-page .availability-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .availability-page .consult-fields { grid-template-columns: minmax(0, 1fr); } .availability-page .consult-form .btn { width: 100%; } }

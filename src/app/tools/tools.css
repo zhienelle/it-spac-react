@@ -1,0 +1,129 @@
+/* Shared Tools design system. All selectors scoped to Tools. */
+html:has(main.tools-page) { scroll-snap-type: none; }
+html:has(main.tools-page) .navbar { overflow: visible; }
+html:has(main.tools-page) .contact-btn { min-width: auto; }
+@media (901px <= width <= 1100px) { html:has(main.tools-page) .nav-links { gap: 12px; } html:has(main.tools-page) .contact-btn { padding-inline: 12px; } }
+.tools-page { --tool-border: #dcdde4; --tool-gap: clamp(16px, 2.5vw, 32px); --tool-pad: clamp(16px, 2vw, 24px); background: var(--background); color: var(--foreground); font-size: 1rem; line-height: 1.6; }
+.tools-page .tool-shell { width: min(90%, 1320px); margin-inline: auto; }
+.tools-page .tool-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--background); min-height: 220px; display: flex; align-items: center; }
+.tools-page .tool-hero-copy { position: relative; z-index: 1; padding-block: 18px 24px; padding-right: 25%; }
+.tools-page .tool-breadcrumb { font-size: .8125rem; color: #51596a; margin-bottom: 10px; }
+.tools-page .tool-eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+.tools-page .tool-hero .tool-eyebrow::before { content: ""; display: inline-block; width: 24px; height: 3px; background: var(--accent); vertical-align: middle; margin-right: 10px; }
+.tools-page .tool-hero h1 { font-size: clamp(2rem, 4vw, 3.25rem); color: var(--secondary); text-transform: uppercase; line-height: 1.12; max-width: none; margin-bottom: 10px; }
+.tools-page .tool-hero h1 .tool-title-line { display: block; color: inherit; overflow-wrap: anywhere; }
+.tools-page .tool-hero h1 .tool-title-highlight { color: var(--primary); }
+.tools-page .tool-hero-description { max-width: 64ch; }
+.tools-page .tool-hero-art { position: absolute; inset: 0 0 0 auto; width: 32%; background: var(--primary); clip-path: polygon(27% 0,100% 0,100% 100%,0 100%); display: grid; place-items: center; color: var(--white); }
+.tools-page .tool-hero-art::before { content: ""; position: absolute; inset: 0 0 0 9px; background: var(--secondary); clip-path: polygon(27% 0,100% 0,100% 100%,0 100%); }
+.tools-page .tool-hero-art i { position: relative; font-size: clamp(2.75rem, 5.5vw, 5rem); margin-left: 12%; }
+.tools-page .tool-nav { background: var(--white); border-block: 1px solid var(--tool-border); }
+.tools-page .tool-nav-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.tools-page .tool-nav-grid > * { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; padding: 8px 8px; min-height: 72px; font-weight: 700; font-size: .875rem; color: var(--secondary); border-bottom: 4px solid transparent; }
+.tools-page .tool-nav-grid i { color: var(--primary); font-size: 1.25rem; }
+.tools-page .tool-nav-grid a[aria-current="page"] { background: var(--secondary); color: var(--white); border-color: var(--accent); }
+.tools-page .tool-nav-grid a[aria-current="page"] i { color: var(--white); }
+.tools-page .tool-nav-grid a:not([aria-current]):hover { background: var(--background); }
+.tools-page .tool-nav-pending { color: #626978; } .tools-page .tool-nav-pending small { font-size: .72rem; font-weight: 400; }
+.tools-page .tool-main { padding-block: clamp(24px, 3.5vw, 44px); }
+.tools-page .tool-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--tool-gap); align-items: start; }
+.tools-page .tool-grid--pilot { grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); }
+.tools-page .tool-grid--availability { grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); }
+.tools-page .tool-stack { display: grid; gap: 16px; min-width: 0; }
+.tools-page .tool-card, .tools-page .tool-form { background: var(--white); border: 1px solid var(--tool-border); min-width: 0; border-radius: 2px; overflow: hidden; color: var(--foreground); }
+.tools-page .tool-card-heading { background: var(--secondary); color: var(--white); padding: 14px var(--tool-pad); border-bottom: 3px solid var(--accent); }
+.tools-page .tool-card-heading .tool-eyebrow { color: var(--white); opacity: .9; }
+.tools-page .tool-card-heading h2 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); color: var(--white); }
+.tools-page .tool-card-body { padding: var(--tool-pad); }
+.tools-page .tool-card--dark { background: var(--secondary); color: var(--white); border-color: var(--secondary); }
+.tools-page .tool-card--dark .tool-card-heading { border-bottom: 1px solid #ffffff40; }
+.tools-page .tool-big-number { font-family: var(--font-heading); font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.15; }
+.tools-page .tool-meter { height: 8px; background: #ffffff35; margin-block: 14px; }
+.tools-page .tool-meter span { display: block; height: 100%; background: #75b6ff; }
+.tools-page .tool-metrics { margin-block: 14px; }
+.tools-page .tool-metrics > div { border-top: 1px solid #ffffff40; padding-block: 10px; }
+.tools-page .tool-metrics dd { font-weight: 700; font-size: 1.125rem; }
+.tools-page .tool-small { font-size: .8125rem; }
+.tools-page .tool-intro h2 { color: var(--secondary); font-size: clamp(1.6rem, 2.7vw, 2.2rem); margin-bottom: 12px; }
+.tools-page .tool-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.tools-page .tool-form { padding: 0; border-left: 1px solid var(--tool-border); }
+.tools-page .tool-form .consult-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding: 0 var(--tool-pad) 20px; margin: 0; }
+.tools-page .tool-form label { display: block; min-width: 0; font-size: .875rem; font-weight: 700; color: var(--secondary); }
+.tools-page .tool-form label span { color: var(--primary); }
+.tools-page .tool-form .consult-wide { grid-column: 1 / -1; }
+.tools-page .tool-form :is(input,select,textarea) { display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 6px; padding: 10px 12px; border: 1px solid #aeb3bf; border-radius: 2px; background: var(--white); color: var(--foreground); font: 400 1rem var(--font-body); }
+.tools-page .tool-form textarea { resize: vertical; min-height: 100px; height: 112px; }
+.tools-page .tool-form .pilot-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-inline: var(--tool-pad); }
+.tools-page .tool-form .pilot-submit p { flex: 1 1 160px; font-size: .8125rem; color: #51596a; }
+.tools-page .tool-form > .btn { margin-inline: var(--tool-pad); }
+.tools-page .btn { min-height: 44px; white-space: normal; }
+.tools-page .tool-demo-note { padding: 12px var(--tool-pad); font-size: .8125rem; color: #51596a; }
+.tools-page .tool-form .consult-form-status { padding: 8px var(--tool-pad) 16px; font-size: .875rem; }
+.tools-page :is(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+.tools-page .pilot-steps, .tools-page .pilot-contact { list-style: none; display: grid; gap: 14px; padding: 0; margin: 0; }
+.tools-page .pilot-steps { counter-reset: step; }
+.tools-page .pilot-steps li { counter-increment: step; display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 12px; }
+.tools-page .pilot-steps li::before { content: counter(step,decimal-leading-zero); background: var(--secondary); color: var(--white); height: 34px; display: grid; place-items: center; font-weight: 700; }
+.tools-page .pilot-steps h3 { font-family: var(--font-body); font-weight: 700; color: var(--secondary); margin-bottom: 6px; }
+.tools-page .pilot-contact li { display: grid; grid-template-columns: 20px minmax(0,1fr); gap: 12px; overflow-wrap: anywhere; }
+.tools-page .pilot-contact i { color: var(--primary); margin-top: 5px; }
+.tools-page .pilot-contact a:hover { text-decoration: underline; }
+@media (max-width: 900px) { .tools-page .tool-grid { grid-template-columns: minmax(0,1fr); } .tools-page .tool-hero-copy { padding-right: 23%; } .tools-page .tool-hero-art { width: 25%; } }
+@media (max-width: 600px) { .tools-page .tool-hero-copy { padding-right: 0; } .tools-page .tool-hero-art { display: none; } .tools-page .tool-hero { border-bottom: 4px solid var(--primary); } .tools-page .tool-nav-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .tools-page .tool-form .consult-fields { grid-template-columns: minmax(0,1fr); } .tools-page .tool-form .pilot-submit .btn { width: 100%; } }
+
+/* Lesson 15.2: compact dashboard and contact treatments. */
+.tools-page .tool-stat-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.tools-page .tool-stat-pair > div { min-width:0; }
+.tools-page .tool-stat-pair .tool-big-number { font-size:clamp(1.9rem,3.4vw,2.9rem); }
+.tools-page .tool-metrics > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 12px; }
+.tools-page .tool-metrics dd { margin:0; overflow-wrap:anywhere; }
+.tools-page .pilot-window { display:flex; align-items:center; gap:16px; margin-top:20px; padding:16px; background:var(--secondary); color:var(--white); }
+.tools-page .pilot-window strong { font-family:var(--font-heading); font-size:2.5rem; line-height:1; flex-shrink:0; }
+.tools-page .pilot-window h3 { font-family:var(--font-body); color:var(--white); font-size:1rem; margin:0 0 4px; }
+.tools-page .pilot-window p { font-size:.875rem; margin:0; }
+.tools-page .pilot-direct h2 { color:var(--secondary); font-size:1.4rem; margin:0 0 14px; }
+.tools-page .pilot-direct h2::after { content:""; display:block; width:32px; height:3px; background:var(--accent); margin-top:8px; }
+.tools-page .pilot-direct .pilot-contact { gap:10px; font-size:.9rem; }
+.tools-page .tool-form .consult-form-status:empty { padding:0; margin:0; min-height:0; }
+.tools-page .tool-form { padding-bottom:var(--tool-pad); }
+@media (max-width:600px) {
+ .tools-page .tool-hero { min-height:0; }
+ .tools-page .tool-hero-copy { padding-block:18px 22px; }
+ .tools-page .tool-hero h1 { font-size:clamp(1.75rem,7vw,2.25rem); }
+ .tools-page .tool-nav-grid > * { min-height:68px; font-size:.8rem; }
+ .tools-page .tool-actions .btn { max-width:100%; }
+ .tools-page .tool-form :is(input,select,textarea) { font-size:16px; }
+ .tools-page .tool-form .pilot-submit p { flex-basis:100%; }
+ .tools-page .pilot-window { flex-wrap:wrap; }
+}
+@media (max-width:360px) { .tools-page .tool-stat-pair { gap:8px; } .tools-page .tool-stat-pair .tool-big-number { font-size:1.65rem; } }
+
+/* Lessons 16–17: shared computational tool controls and dashboards. */
+.tools-page .tool-input-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start; }
+.tools-page .tool-control { display:block;min-width:0;font-size:.875rem;font-weight:700;color:var(--secondary); }
+.tools-page .tool-control :is(input,select) { display:block;width:100%;min-width:0;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid #aeb3bf;border-radius:2px;background:var(--white);color:var(--foreground);font:400 1rem var(--font-body); }
+.tools-page .tool-input-wide { grid-column:1/-1; }
+.tools-page .tool-model-note { margin-block:18px;color:#51596a; }
+.tools-page .tool-result-stack { display:grid;gap:16px;min-width:0;overflow-wrap:anywhere; }
+.tools-page .tool-result-row { display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px; }
+.tools-page .tool-result-stack .tool-meter { margin-block:6px 0;height:12px; }
+.tools-page .tool-meter .tool-bar-onshore { background:var(--white); }
+.tools-page .tool-result-stack .tool-metrics { margin:0; }
+.tools-page .tool-white-action { background:var(--white);color:var(--secondary);display:flex;align-items:center;justify-content:center;gap:8px;text-align:center; }
+.tools-page .tool-white-action:hover { background:#e9edf5;color:var(--secondary); }
+.tools-page .tool-copy { background:transparent;color:var(--white);border:1px solid #ffffff88;min-height:44px;padding:8px 16px;font:inherit;cursor:pointer; }
+.tools-page .tool-conversion { margin-top:clamp(28px,5vw,64px);border-top:3px solid var(--accent);padding-top:var(--tool-pad);scroll-margin-top:100px; }
+.tools-page .tool-attachment { background:var(--white);border:1px solid var(--tool-border);padding:var(--tool-pad);overflow-wrap:anywhere; }
+.tools-page .tool-attachment p { margin-top:8px; }
+.tools-page .tool-risk-title { font-family:var(--font-heading);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.2; }
+.tools-page .tool-risk-low { color:#85dfae; } .tools-page .tool-risk-moderate { color:#ffd078; } .tools-page .tool-risk-critical { color:#ff9b91; }
+.tools-page .tool-gauge { padding:8px 4px; }
+.tools-page .tool-gauge-track { height:15px;position:relative;background:linear-gradient(to right,#65c59b 0 38.888%,#ebaa38 38.888% 72.222%,#ed594c 72.222% 100%); }
+.tools-page .tool-gauge-track span { position:absolute;top:-4px;height:23px;width:4px;background:white;box-shadow:0 0 0 1px #131262;transform:translateX(-50%); }
+.tools-page .tool-gauge-labels { display:flex;justify-content:space-between;gap:6px;font-size:.75rem;margin-top:8px;flex-wrap:wrap; }
+.tools-page .tool-risk-metrics { border-block:1px solid #ffffff40;padding-block:16px; }
+.tools-page .tool-risk-metrics strong { font-size:1.5rem; } .tools-page .tool-risk-metrics p { font-size:.875rem; }
+.tools-page .tool-scoring { margin-top:16px;font-size:.875rem; } .tools-page .tool-scoring summary { cursor:pointer;font-weight:700;color:var(--secondary); } .tools-page .tool-scoring p { margin-top:8px; }
+.tools-page .tool-form input[type="hidden"] { display:none; }
+.tools-page button:disabled { opacity:.55;cursor:not-allowed; }
+@media(max-width:600px) { .tools-page .tool-input-grid { grid-template-columns:minmax(0,1fr); } .tools-page .tool-control :is(input,select) { font-size:16px; } }

@@ -1,0 +1,43 @@
+/* Scoped to the Pilot route; adapted from the visible original pilot.html. */
+html:has(main.pilot-page) { scroll-snap-type: none; }
+html:has(main.pilot-page) .navbar { overflow: visible; }
+html:has(main.pilot-page) .contact-btn { min-width: auto; }
+@media (max-width: 1100px) and (min-width: 901px) {
+    html:has(main.pilot-page) .nav-links { gap: 12px; }
+    html:has(main.pilot-page) .contact-btn { padding-inline: 12px; }
+}
+.pilot-page p { font-size: var(--site-body-size); line-height: var(--site-body-leading); }
+.pilot-page .consult-divider { width: 36px; height: 4px; background: var(--accent); }
+.pilot-page .pilot-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Pilot requirement — match the Consulting / Offers / Regions form. */
+.pilot-page .pilot-section { background: var(--white); }
+.pilot-page .pilot-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--site-grid-gap); align-items: start; }
+.pilot-page .consult-form { background: var(--secondary); color: var(--white); border-left: 10px solid var(--accent); padding: var(--site-card-padding); min-width: 0; }
+.pilot-page .consult-form .section-title { color: var(--white); }
+.pilot-page .consult-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--site-grid-gap); margin-bottom: 16px; }
+.pilot-page .consult-fields label { display: block; font-size: 13px; line-height: 1.5; min-width: 0; }
+.pilot-page .consult-fields label span { color: var(--accent); }
+.pilot-page .consult-fields :is(input, select, textarea) { display: block; width: 100%; min-width: 0; border: 1px solid #ddd; border-radius: 0; background: var(--white); color: var(--foreground); font: inherit; font-size: 16px; padding: 8px 10px; margin-top: 4px; }
+.pilot-page .consult-fields :is(input, select) { min-height: 40px; }
+.pilot-page .consult-fields textarea { min-height: 120px; resize: vertical; }
+.pilot-page .consult-fields :is(input, select, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.pilot-page .consult-wide { grid-column: 1 / -1; }
+.pilot-page .pilot-submit { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); }
+.pilot-page .pilot-submit .btn { white-space: normal; }
+.pilot-page .pilot-submit p { flex: 1 1 160px; font-size: var(--type-14); color: rgba(255,255,255,.9); }
+.pilot-page .pilot-sidebar { display: grid; gap: var(--site-grid-gap); min-width: 0; }
+.pilot-page .pilot-panel { background: var(--background); padding: var(--site-card-padding); border: 1px solid rgba(19,18,98,.12); }
+.pilot-page .pilot-panel h2 { font-size: var(--site-section-heading); color: var(--secondary); line-height: var(--site-heading-leading); }
+.pilot-page .pilot-panel .consult-divider { margin: var(--space-16) 0; }
+.pilot-page .pilot-steps { list-style: none; display: grid; gap: var(--site-grid-gap); counter-reset: pilot-step; }
+.pilot-page .pilot-steps li { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: var(--space-12); counter-increment: pilot-step; }
+.pilot-page .pilot-steps li::before { content: counter(pilot-step, decimal-leading-zero); font-family: var(--font-heading); font-size: var(--type-22); color: var(--primary); }
+.pilot-page .pilot-steps h3 { font-family: var(--font-body); font-size: var(--type-16); font-weight: 700; color: var(--secondary); margin-bottom: var(--space-8); }
+.pilot-page .pilot-direct { background: var(--white); }
+.pilot-page .pilot-contact { list-style: none; display: grid; gap: var(--space-16); }
+.pilot-page .pilot-contact li { display: grid; grid-template-columns: 1.25rem minmax(0,1fr); gap: var(--space-12); align-items: baseline; overflow-wrap: anywhere; }
+.pilot-page .pilot-contact i { color: var(--primary); text-align: center; }
+.pilot-page .pilot-contact a:hover { color: var(--primary); text-decoration: underline; }
+.pilot-page .consult-form-status { margin-top: var(--space-16); }
+@media (max-width: 900px) { .pilot-page .pilot-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 480px) { .pilot-page .consult-fields { grid-template-columns: minmax(0,1fr); } .pilot-page .pilot-submit .btn { width: 100%; } }
